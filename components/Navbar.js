@@ -118,9 +118,9 @@ export default function Navbar() {
 
       {/* mobile drawer */}
       {menuOpen && (
-        <div className="fixed inset-0 z-50 lg:hidden">
+        <div className="fixed inset-0 z-[60] lg:hidden">
           <div className="absolute inset-0 bg-charcoal/40" onClick={() => setMenuOpen(false)} />
-          <div className="absolute right-0 top-0 h-full w-80 max-w-[85%] bg-ivory p-7">
+          <div className="absolute right-0 top-0 flex h-full w-80 max-w-[85%] flex-col overflow-y-auto bg-ivory p-7">
             <div className="mb-8 flex items-center justify-between">
               <span className="font-serif text-xl tracking-[0.3em] text-charcoal">AARAVAA</span>
               <button onClick={() => setMenuOpen(false)} aria-label="Close menu" className="text-charcoal">
