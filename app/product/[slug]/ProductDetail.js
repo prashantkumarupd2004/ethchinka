@@ -32,6 +32,7 @@ function ImageViewer({ images, name }) {
   const cardRef = useRef(null);
 
   const handleMouseMove = (e) => {
+    if (e.pointerType === "touch") return;
     const rect = cardRef.current.getBoundingClientRect();
     const cx = rect.left + rect.width / 2;
     const cy = rect.top + rect.height / 2;
@@ -223,7 +224,7 @@ export default function ProductDetail({ product, related }) {
         <ImageViewer images={product.images} name={product.name} />
 
         {/* ══ RIGHT: PRODUCT INFO ══ */}
-        <div style={{ position: "sticky", top: "100px" }}>
+        <div className="lg:sticky lg:top-[100px]">
 
           {/* Category + Badge row */}
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "12px" }}>

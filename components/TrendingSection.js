@@ -374,11 +374,9 @@ function TrendingCard({ product, index }) {
         ease: [0.25, 0.1, 0.25, 1],
       }}
       data-card
-      className="trending-card group"
+      className="trending-card group w-[220px] sm:w-[260px] lg:w-[calc(25%-15px)]"
       style={{
         flex: "0 0 auto",
-        width: "calc(25% - 15px)",
-        minWidth: "260px",
         scrollSnapAlign: "start",
       }}
     >
@@ -671,10 +669,10 @@ export default function TrendingSection({
     });
   };
 
-  // Pointer drag
+  // Pointer drag (desktop mouse only)
   const onPointerDown = (e) => {
     const el = trackRef.current;
-    if (!el || e.pointerType === "touch") return;
+    if (!el || e.pointerType !== "mouse") return;
     drag.current = {
       down: true,
       startX: e.clientX,
@@ -684,7 +682,7 @@ export default function TrendingSection({
   };
   const onPointerMove = (e) => {
     const el = trackRef.current;
-    if (!el || !drag.current.down) return;
+    if (!el || !drag.current.down || e.pointerType !== "mouse") return;
     const dx = e.clientX - drag.current.startX;
     if (Math.abs(dx) > 4) drag.current.moved = true;
     el.scrollLeft = drag.current.scroll - dx;
@@ -856,11 +854,12 @@ export default function TrendingSection({
             className="no-scrollbar"
             style={{
               display: "flex",
-              gap: "20px",
+              gap: "16px",
               overflowX: "auto",
-              scrollSnapType: "x mandatory",
+              scrollSnapType: "x proximity",
               paddingBottom: "8px",
-              touchAction: "pan-y",
+              touchAction: "pan-x pan-y",
+              WebkitOverflowScrolling: "touch",
               cursor: "grab",
             }}
           >

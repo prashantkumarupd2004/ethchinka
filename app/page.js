@@ -5,7 +5,6 @@ import TrendingSection, {
   mostWantedProducts,
 } from "@/components/TrendingSection";
 import CuratedTabs from "@/components/CuratedTabs";
-import ShopTheLook from "@/components/ShopTheLook";
 import VipOfferBanner from "@/components/VipOfferBanner";
 import TrustBadges from "@/components/TrustBadges";
 import FounderSection from "@/components/FounderSection";
@@ -33,10 +32,7 @@ export default function HomePage() {
       {/* 5 — Pinterest Style Board */}
       <CuratedTabs />
 
-      {/* 6 — Shop The Look (Interactive Editorial Hotspots) */}
-      <ShopTheLook />
-
-      {/* 7 — Festive Collection (Luxury 3D Product Carousel) */}
+      {/* 6 — Festive Collection (Luxury 3D Product Carousel) */}
       <TrendingSection
         eyebrow="DRESSED TO CELEBRATE"
         title="Festive Collection"
@@ -45,7 +41,7 @@ export default function HomePage() {
         products={festiveProducts}
       />
 
-      {/* 8 — Most Wanted (Luxury 3D Product Carousel) */}
+      {/* 7 — Most Wanted (Luxury 3D Product Carousel) */}
       <TrendingSection
         eyebrow="BESTSELLERS OF THE SEASON"
         title="Most Wanted"
@@ -54,10 +50,10 @@ export default function HomePage() {
         products={mostWantedProducts}
       />
 
-      {/* 9 — Brand Trust & Heritage Badges */}
+      {/* 8 — Brand Trust & Heritage Badges */}
       <TrustBadges />
 
-      {/* 10 — Founder Section */}
+      {/* 9 — Founder Section */}
       <FounderSection />
     </>
   );

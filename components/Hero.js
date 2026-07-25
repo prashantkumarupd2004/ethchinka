@@ -384,14 +384,19 @@ export default function Hero() {
   const goPrev = () => goTo((active - 1 + slides.length) % slides.length);
   const goNext = () => goTo((active + 1) % slides.length);
 
+  const touchStartY = useRef(0);
+
   /* ── touch swipe ── */
   const handleTouchStart = (e) => {
     touchStartX.current = e.touches[0].clientX;
+    touchStartY.current = e.touches[0].clientY;
   };
   const handleTouchEnd = (e) => {
-    const diff = touchStartX.current - e.changedTouches[0].clientX;
-    if (Math.abs(diff) > 50) {
-      diff > 0 ? goNext() : goPrev();
+    const diffX = touchStartX.current - e.changedTouches[0].clientX;
+    const diffY = touchStartY.current - e.changedTouches[0].clientY;
+    // Only swipe if horizontal swipe distance is greater than vertical movement
+    if (Math.abs(diffX) > 50 && Math.abs(diffX) > Math.abs(diffY)) {
+      diffX > 0 ? goNext() : goPrev();
     }
   };
 

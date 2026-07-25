@@ -525,8 +525,9 @@ export default function CuratedTabs() {
     return () => el.removeEventListener("scroll", checkScroll);
   }, []);
 
-  /* ── Auto-scroll every 1.5s, always running ── */
+  /* ── Auto-scroll (desktop only, gentle 4s interval) ── */
   useEffect(() => {
+    if (window.matchMedia("(max-width: 768px)").matches) return;
     const timer = setInterval(() => {
       const el = scrollRef.current;
       if (!el) return;
@@ -536,7 +537,7 @@ export default function CuratedTabs() {
       } else {
         el.scrollBy({ left: 310, behavior: "smooth" });
       }
-    }, 1500);
+    }, 4000);
     return () => clearInterval(timer);
   }, []);
 
@@ -628,7 +629,9 @@ export default function CuratedTabs() {
           paddingLeft: "max(24px, calc((100vw - 1360px) / 2 + 24px))",
           paddingRight: "60px",
           paddingBottom: "50px",
-          scrollSnapType: "x mandatory",
+          scrollSnapType: "x proximity",
+          touchAction: "pan-x pan-y",
+          WebkitOverflowScrolling: "touch",
         }}
       >
         {pins.map((pin, i) => (
