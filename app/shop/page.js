@@ -1,6 +1,6 @@
 import Link from "next/link";
 import ProductCard from "@/components/ProductCard";
-import { products } from "@/data/products";
+import { products, getCollectionProducts, collectionNav } from "@/data/products";
 
 const categories = ["Shop All", "Kurtis", "Dresses", "Sets", "Tops", "Bottoms"];
 
@@ -9,13 +9,20 @@ export const metadata = { title: "Shop — Ethnicka" };
 export default function ShopPage({ searchParams }) {
   const category = searchParams?.category || "Shop All";
   const tag = searchParams?.tag || null;
+  const collection = searchParams?.collection || null;
 
   let list = products;
+  if (collection) list = getCollectionProducts(collection);
   if (tag) list = list.filter((p) => p.tags.includes(tag));
   if (category && category !== "Shop All")
     list = list.filter((p) => p.category === category);
 
-  const heading = tag
+  const collectionLabel =
+    collection &&
+    (collectionNav.find((c) => c.slug === collection)?.label || collection);
+  const heading = collectionLabel
+    ? collectionLabel
+    : tag
     ? tag.charAt(0).toUpperCase() + tag.slice(1)
     : category;
 

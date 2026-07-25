@@ -198,10 +198,21 @@ export const products = [
 
 // Assign every product a consistent, distinct pair of images from the pool so
 // the catalogue looks like one cohesive shoot (no random mismatched photos).
+// Also derive the boolean presentation flags a ProductCard needs, so the card
+// never has to re-parse tags/badge strings itself.
 products.forEach((p, idx) => {
   const a = IMAGE_POOL[idx % IMAGE_POOL.length];
   const b = IMAGE_POOL[(idx + 6) % IMAGE_POOL.length];
   p.images = [img(a), img(b)];
+
+  p.id = p.id || p.slug;
+  p.compareAtPrice = p.mrp;
+  p.discountPercentage =
+    p.mrp > p.price ? Math.round(((p.mrp - p.price) / p.mrp) * 100) : 0;
+  p.isNew = p.tags.includes("new") || p.badge === "New";
+  p.isSale = p.mrp > p.price;
+  p.isBestSeller = p.badge === "Bestseller";
+  p.isLeaving = p.badge === "Leaving Soon" || p.tags.includes("leaving");
 });
 
 export const getProduct = (slug) => products.find((p) => p.slug === slug);
@@ -308,3 +319,77 @@ export const navMenu = [
   },
   { label: "Shop All", href: "/shop", columns: null },
 ];
+
+// ---------------------------------------------------------------------------
+// Central configuration objects — everything editorial on the homepage reads
+// from here so copy, links and ordering can be changed in one place later.
+// ---------------------------------------------------------------------------
+
+// Top announcement bar messages. `strong` renders as an emphasised chip.
+export const announcements = [
+  { text: "Curated collection for you babe", strong: false },
+  { text: "UPTO 50% OFF", strong: true },
+  { text: "Free Shipping over ₹899", strong: false },
+  { text: "7 Days Easy Returns", strong: false },
+  { text: "Shipping Information", strong: false, href: "#shipping" },
+];
+
+// Primary header navigation (desktop centre + mobile drawer).
+export const headerNav = [
+  { label: "New In", href: "/shop?tag=new" },
+  { label: "Shop All", href: "/shop" },
+  { label: "Dresses", href: "/shop?category=Dresses", hasMega: true },
+  { label: "Kurtis", href: "/shop?category=Kurtis", hasMega: true },
+  { label: "Tops", href: "/shop?category=Tops", hasMega: true },
+  { label: "Collections", href: "/shop", hasMega: true },
+];
+
+// Editorial collection selector shown under the hero. Each entry links to a
+// filtered listing page and maps to a filter used by getCollectionProducts().
+export const collectionNav = [
+  { label: "New In", slug: "new", href: "/shop?tag=new" },
+  { label: "Most Wanted", slug: "trending", href: "/shop?tag=trending" },
+  { label: "Festive Bangers", slug: "festive", href: "/shop?collection=festive" },
+  { label: "Nazar Na Lage", slug: "nazar", href: "/shop?collection=nazar" },
+  { label: "Nisho Muse", slug: "muse", href: "/shop?collection=muse" },
+  { label: "Restocked", slug: "restocked", href: "/shop?tag=restocked" },
+  { label: "Leaving Soon", slug: "leaving", href: "/shop?collection=leaving" },
+  { label: "Shop All", slug: "all", href: "/shop" },
+];
+
+// Resolve a collection slug to a product list. Falls back to a rotating slice
+// so every editorial collection always has something to show.
+export const getCollectionProducts = (slug) => {
+  switch (slug) {
+    case "new":
+      return byTag("new");
+    case "trending":
+      return byTag("trending");
+    case "restocked":
+      return byTag("restocked");
+    case "leaving":
+      return products.filter((p) => p.isLeaving);
+    case "festive":
+      return byTag("trending").slice().reverse();
+    case "nazar":
+      return products.filter((p) => p.category === "Dresses" || p.category === "Sets");
+    case "muse":
+      return products.slice(2, 8);
+    case "all":
+    default:
+      return products;
+  }
+};
+
+// Shop-by-category cards (editorial grid).
+export const shopCategories = [
+  { name: "Tops", href: "/shop?category=Tops", img: IMAGE_POOL[5], size: "tall" },
+  { name: "Dresses", href: "/shop?category=Dresses", img: IMAGE_POOL[1], size: "wide" },
+  { name: "Kurtis", href: "/shop?category=Kurtis", img: IMAGE_POOL[0], size: "normal" },
+  { name: "Bottoms", href: "/shop?category=Bottoms", img: IMAGE_POOL[6], size: "normal" },
+  { name: "Sets", href: "/shop?category=Sets", img: IMAGE_POOL[4], size: "wide" },
+  { name: "Accessories", href: "/shop?category=Accessories", img: IMAGE_POOL[8], size: "tall" },
+];
+
+export const catImg = (id, w = 800, h = 1000) =>
+  `https://images.unsplash.com/photo-${id}?${TONE}&w=${w}&h=${h}`;

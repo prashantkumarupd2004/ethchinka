@@ -1,6 +1,7 @@
 import "./globals.css";
 import { Playfair_Display, Jost } from "next/font/google";
 import { CartProvider } from "@/components/CartContext";
+import { WishlistProvider } from "@/components/WishlistContext";
 import Navbar from "@/components/Navbar";
 import NavSpacer from "@/components/NavSpacer";
 import Footer from "@/components/Footer";
@@ -34,11 +35,13 @@ export default function RootLayout({ children }) {
     <html lang="en" className={`${playfair.variable} ${jost.variable}`}>
       <body className="font-sans">
         <CartProvider>
-          <Navbar />
-          <NavSpacer />
-          <main className="min-h-screen">{children}</main>
-          <Footer />
-          <CartDrawer />
+          <WishlistProvider>
+            <Navbar />
+            <NavSpacer />
+            <main className="min-h-screen">{children}</main>
+            <Footer />
+            <CartDrawer />
+          </WishlistProvider>
         </CartProvider>
       </body>
     </html>

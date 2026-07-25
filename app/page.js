@@ -1,64 +1,64 @@
-import Link from "next/link";
 import Hero from "@/components/Hero";
-import CategoryStrip from "@/components/CategoryStrip";
-import ProductRail from "@/components/ProductRail";
-import SaleCountdown from "@/components/SaleCountdown";
+import CollectionNavigation from "@/components/CollectionNavigation";
+import TrendingSection, {
+  festiveProducts,
+  mostWantedProducts,
+} from "@/components/TrendingSection";
 import CuratedTabs from "@/components/CuratedTabs";
-import Marquee from "@/components/Marquee";
-import Reveal from "@/components/Reveal";
-import LookbookGallery from "@/components/LookbookGallery";
+import ShopTheLook from "@/components/ShopTheLook";
+import VipOfferBanner from "@/components/VipOfferBanner";
+import TrustBadges from "@/components/TrustBadges";
 import FounderSection from "@/components/FounderSection";
-import InstagramSection from "@/components/InstagramSection";
-import { byTag, products } from "@/data/products";
 
 export default function HomePage() {
   return (
     <>
+      {/* 1 — VIP Offer Banner */}
+      <VipOfferBanner />
+
+      {/* 2 — Hero Slider */}
       <Hero />
 
-      {/* editorial lookbook mosaic */}
-      <LookbookGallery />
+      {/* 3 — Category Navigation (Dresses, Kurtis, Tops, Collections) */}
+      <CollectionNavigation />
 
-      <Marquee />
-
-      <ProductRail
-        title="Muse SS2"
-        products={byTag("new")}
-        href="/shop?tag=new"
-      />
-
-      <CategoryStrip />
-
-      <ProductRail
-        subtitle="Bestsellers"
-        title="Most Wanted"
-        products={byTag("trending")}
+      {/* 4 — Trending Now (Luxury 3D Product Carousel + Color Swatches) */}
+      <TrendingSection
+        eyebrow="WHAT EVERYONE'S WEARING"
+        title="Trending Now"
+        description="Handpicked styles loved by everyone this week"
         href="/shop?tag=trending"
       />
 
-      <ProductRail
-        emphasis="Festive"
-        title="Collection"
-        products={byTag("trending").slice().reverse()}
-        href="/shop"
-      />
-
+      {/* 5 — Pinterest Style Board */}
       <CuratedTabs />
 
-      <SaleCountdown products={byTag("trending")} />
+      {/* 6 — Shop The Look (Interactive Editorial Hotspots) */}
+      <ShopTheLook />
 
-      {/* founder's message */}
-      <FounderSection />
-
-      <ProductRail
-        subtitle="Just for you"
-        title="You may also like"
-        products={products.slice(4, 8)}
-        href="/shop"
+      {/* 7 — Festive Collection (Luxury 3D Product Carousel) */}
+      <TrendingSection
+        eyebrow="DRESSED TO CELEBRATE"
+        title="Festive Collection"
+        description="Exquisite zari work and statement silhouettes for royal celebrations"
+        href="/shop?collection=festive"
+        products={festiveProducts}
       />
 
-      {/* latest on instagram — sits just above the footer */}
-      <InstagramSection />
+      {/* 8 — Most Wanted (Luxury 3D Product Carousel) */}
+      <TrendingSection
+        eyebrow="BESTSELLERS OF THE SEASON"
+        title="Most Wanted"
+        description="Our most requested luxury pieces back in high demand"
+        href="/shop?tag=new"
+        products={mostWantedProducts}
+      />
+
+      {/* 9 — Brand Trust & Heritage Badges */}
+      <TrustBadges />
+
+      {/* 10 — Founder Section */}
+      <FounderSection />
     </>
   );
 }

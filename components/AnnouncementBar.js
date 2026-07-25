@@ -1,40 +1,150 @@
-import Link from "next/link";
+"use client";
 
-function Social({ label, href, children }) {
+import { useState, useEffect } from "react";
+
+/**
+ * Premium announcement bar matching the reference screenshot.
+ * Desktop: 3 messages evenly spread (left | center | right)
+ * Mobile: single message auto-rotating with fade animation
+ */
+
+const messages = [
+  {
+    icon: "truck",
+    text: "FREE SHIPPING ON ORDERS ABOVE ₹999",
+    bold: false,
+  },
+  {
+    icon: "sparkle",
+    text: "UP TO 50% OFF",
+    suffix: " – SUMMER COLLECTION",
+    bold: true,
+  },
+  {
+    icon: "refresh",
+    text: "EASY 7 DAYS RETURNS & EXCHANGE",
+    bold: false,
+  },
+];
+
+/* ── tiny inline SVG icons ── */
+function TruckSvg() {
   return (
-    <Link
-      href={href}
-      aria-label={label}
-      className="text-white/95 transition hover:text-white"
+    <svg viewBox="0 0 24 24" style={{ width: "14px", height: "14px" }} fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+      <rect x="1" y="3" width="15" height="13" rx="1" />
+      <path d="M16 8h4l3 3v5h-7V8Z" />
+      <circle cx="5.5" cy="18.5" r="2.5" />
+      <circle cx="18.5" cy="18.5" r="2.5" />
+    </svg>
+  );
+}
+
+function SparkleSvg() {
+  return (
+    <svg viewBox="0 0 24 24" style={{ width: "14px", height: "14px" }} fill="none" stroke="#b5894f" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M12 3l1.5 5.5L19 10l-5.5 1.5L12 17l-1.5-5.5L5 10l5.5-1.5L12 3z" />
+    </svg>
+  );
+}
+
+function RefreshSvg() {
+  return (
+    <svg viewBox="0 0 24 24" style={{ width: "14px", height: "14px" }} fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+      <polyline points="23 4 23 10 17 10" />
+      <polyline points="1 20 1 14 7 14" />
+      <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15" />
+    </svg>
+  );
+}
+
+const iconMap = { truck: TruckSvg, sparkle: SparkleSvg, refresh: RefreshSvg };
+
+function MessageItem({ msg }) {
+  const Icon = iconMap[msg.icon];
+  return (
+    <span
+      style={{
+        display: "inline-flex",
+        alignItems: "center",
+        gap: "7px",
+        fontSize: "11px",
+        letterSpacing: "0.04em",
+        color: "#3a3733",
+        whiteSpace: "nowrap",
+      }}
     >
-      <svg viewBox="0 0 24 24" className="h-[15px] w-[15px]" fill="currentColor">
-        {children}
-      </svg>
-    </Link>
+      <Icon />
+      {msg.bold ? (
+        <>
+          <strong style={{ fontWeight: 700, color: "#1c1a17" }}>{msg.text}</strong>
+          <span>{msg.suffix}</span>
+        </>
+      ) : (
+        <span>{msg.text}</span>
+      )}
+    </span>
   );
 }
 
 export default function AnnouncementBar() {
+  const [mobileIdx, setMobileIdx] = useState(0);
+  const [fade, setFade] = useState(true);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setFade(false);
+      setTimeout(() => {
+        setMobileIdx((i) => (i + 1) % messages.length);
+        setFade(true);
+      }, 300);
+    }, 3000);
+    return () => clearInterval(interval);
+  }, []);
+
   return (
-    <div className="bg-gradient-to-r from-[#6d0d12] via-wine to-[#6d0d12] text-white">
-      <div className="wrap flex h-9 items-center gap-6">
-        <div className="flex items-center gap-3.5">
-          <Social label="Instagram" href="#">
-            <path d="M12 2.2c3.2 0 3.6 0 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.25.07 1.62.07 4.79s0 3.54-.07 4.79c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.25.06-1.62.07-4.85.07s-3.6 0-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23C2.21 15.54 2.2 15.17 2.2 12s0-3.54.07-4.79c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.4 2.21 8.8 2.2 12 2.2Zm0 1.8c-3.14 0-3.5 0-4.74.07-.89.04-1.37.19-1.69.31-.42.17-.72.36-1.04.68-.32.32-.51.62-.68 1.04-.12.32-.27.8-.31 1.69C3.2 8.5 3.2 8.86 3.2 12s0 3.5.07 4.74c.04.89.19 1.37.31 1.69.17.42.36.72.68 1.04.32.32.62.51 1.04.68.32.12.8.27 1.69.31 1.24.07 1.6.07 4.74.07s3.5 0 4.74-.07c.89-.04 1.37-.19 1.69-.31.42-.17.72-.36 1.04-.68.32-.32.51-.62.68-1.04.12-.32.27-.8.31-1.69.07-1.24.07-1.6.07-4.74s0-3.5-.07-4.74c-.04-.89-.19-1.37-.31-1.69a2.8 2.8 0 0 0-.68-1.04 2.8 2.8 0 0 0-1.04-.68c-.32-.12-.8-.27-1.69-.31C15.5 4 15.14 4 12 4Zm0 3.06A4.94 4.94 0 1 1 7.06 12 4.94 4.94 0 0 1 12 7.06Zm0 8.15A3.21 3.21 0 1 0 8.79 12 3.21 3.21 0 0 0 12 15.21Zm6.29-8.35a1.15 1.15 0 1 1-1.15-1.15 1.15 1.15 0 0 1 1.15 1.15Z" />
-          </Social>
-          <Social label="YouTube" href="#">
-            <path d="M23 12s0-3.2-.4-4.72a2.51 2.51 0 0 0-1.77-1.78C19.31 5.1 12 5.1 12 5.1s-7.31 0-8.83.4A2.51 2.51 0 0 0 1.4 7.28C1 8.8 1 12 1 12s0 3.2.4 4.72a2.51 2.51 0 0 0 1.77 1.78c1.52.4 8.83.4 8.83.4s7.31 0 8.83-.4a2.51 2.51 0 0 0 1.77-1.78C23 15.2 23 12 23 12Zm-13.2 3.02V8.98L15.5 12Z" />
-          </Social>
-          <Social label="X" href="#">
-            <path d="M18.9 2H22l-7.1 8.1L23.2 22h-6.5l-5.1-6.6L5.8 22H2.7l7.6-8.7L1.5 2H8l4.6 6.1Zm-1.1 18h1.7L7.3 3.7H5.5Z" />
-          </Social>
-          <Social label="Facebook" href="#">
-            <path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12Z" />
-          </Social>
+    <div
+      style={{
+        width: "100%",
+        background: "#faf8f5",
+        borderBottom: "1px solid rgba(28,26,23,0.06)",
+      }}
+    >
+      {/* ── Desktop: 3 equal columns ── */}
+      <div
+        className="hidden sm:grid"
+        style={{
+          maxWidth: "1400px",
+          margin: "0 auto",
+          gridTemplateColumns: "1fr 1fr 1fr",
+          alignItems: "center",
+          height: "38px",
+          padding: "0 20px",
+        }}
+      >
+        <div style={{ justifySelf: "start" }}>
+          <MessageItem msg={messages[0]} />
         </div>
-        <p className="text-[12px] font-semibold uppercase tracking-[0.08em]">
-          Free delivery on orders over <span className="italic">Rs. 899</span>
-        </p>
+        <div style={{ justifySelf: "center" }}>
+          <MessageItem msg={messages[1]} />
+        </div>
+        <div style={{ justifySelf: "end" }}>
+          <MessageItem msg={messages[2]} />
+        </div>
+      </div>
+
+      {/* ── Mobile: auto-rotating single message ── */}
+      <div
+        className="flex sm:hidden"
+        style={{
+          justifyContent: "center",
+          alignItems: "center",
+          height: "36px",
+          padding: "0 16px",
+          transition: "opacity 0.3s ease",
+          opacity: fade ? 1 : 0,
+        }}
+      >
+        <MessageItem msg={messages[mobileIdx]} />
       </div>
     </div>
   );

@@ -1,78 +1,143 @@
-function Leaf() {
+/* ═══════════════════════════════════════════════════
+   Benefit Bar — matches the reference screenshot exactly.
+   4 items: Free Shipping | 7 Days Return | Premium Quality | Secure Payment
+   Each has an icon + bold title + grey subtitle, separated by vertical dividers.
+   ═══════════════════════════════════════════════════ */
+
+/* ── SVG Icons (matching the screenshot line style) ── */
+
+function TruckIcon() {
   return (
-    <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
-      <path d="M2 21c0-3 1.85-5.36 5.08-6" />
+    <svg
+      viewBox="0 0 24 24"
+      style={{ width: "22px", height: "22px" }}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.3"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <rect x="1" y="3" width="15" height="13" rx="1" />
+      <path d="M16 8h4l3 3v5h-7V8Z" />
+      <circle cx="5.5" cy="18.5" r="2.5" />
+      <circle cx="18.5" cy="18.5" r="2.5" />
     </svg>
   );
 }
-function Needle() {
+
+function ReturnIcon() {
   return (
-    <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="m4 20 6-6" />
-      <path d="M14 8 20 2" />
-      <circle cx="12" cy="12" r="1.2" />
-      <path d="M18 6a2.5 2.5 0 0 0 0-3.5" />
+    <svg
+      viewBox="0 0 24 24"
+      style={{ width: "22px", height: "22px" }}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.3"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M9 14 4 9l5-5" />
+      <path d="M20 20v-7a4 4 0 0 0-4-4H4" />
     </svg>
   );
 }
-function Box() {
+
+function QualityIcon() {
   return (
-    <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="m21 8-9-5-9 5v8l9 5 9-5Z" />
-      <path d="M3 8l9 5 9-5M12 13v8" />
+    <svg
+      viewBox="0 0 24 24"
+      style={{ width: "22px", height: "22px" }}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.3"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <circle cx="12" cy="8" r="7" />
+      <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88" />
     </svg>
   );
 }
-function Exchange() {
+
+function LockIcon() {
   return (
-    <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M3 8h14l-3-3M21 16H7l3 3" />
-    </svg>
-  );
-}
-function Shield() {
-  return (
-    <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M12 3 5 6v5c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6Z" />
-      <path d="m9.5 12 1.8 1.8L15 10" />
+    <svg
+      viewBox="0 0 24 24"
+      style={{ width: "22px", height: "22px" }}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.3"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+      <path d="M7 11V7a5 5 0 0 1 10 0v4" />
     </svg>
   );
 }
 
 const items = [
-  { icon: Leaf, title: "Premium", sub: "Fabrics" },
-  { icon: Needle, title: "Exquisite", sub: "Craftsmanship" },
-  { icon: Box, title: "Complimentary", sub: "Shipping" },
-  { icon: Exchange, title: "Easy Returns", sub: "& Exchange" },
-  { icon: Shield, title: "Secure", sub: "Payments" },
+  { icon: TruckIcon, title: "FREE SHIPPING", sub: "On orders above ₹999" },
+  { icon: ReturnIcon, title: "7 DAYS RETURN", sub: "Hassle-free returns" },
+  { icon: QualityIcon, title: "PREMIUM QUALITY", sub: "Finest quality assured" },
+  { icon: LockIcon, title: "SECURE PAYMENT", sub: "100% secure payment" },
 ];
 
 export default function BenefitBar() {
   return (
-    <div className="hero-fade mx-auto w-full max-w-wrap px-5 sm:px-8 lg:px-12" style={{ animationDelay: "1.1s" }}>
-      <ul className="no-scrollbar flex snap-x gap-0 overflow-x-auto rounded-sm border border-white/50 bg-ivory/70 shadow-[0_20px_50px_-30px_rgba(28,26,23,0.5)] backdrop-blur-md">
+    <div style={{ maxWidth: "1360px", margin: "0 auto", padding: "0 20px" }}>
+      <div
+        className="no-scrollbar"
+        style={{
+          display: "flex",
+          overflowX: "auto",
+        }}
+      >
         {items.map(({ icon: Ic, title, sub }, i) => (
-          <li
+          <div
             key={title}
-            className={`flex min-w-[46%] flex-1 snap-start items-center gap-3 px-5 py-4 sm:min-w-0 ${
-              i > 0 ? "border-l border-charcoal/10" : ""
-            }`}
+            style={{
+              flex: "1 0 0%",
+              minWidth: "200px",
+              display: "flex",
+              alignItems: "center",
+              gap: "12px",
+              padding: "8px 24px",
+              borderLeft: i > 0 ? "1px solid rgba(28,26,23,0.08)" : "none",
+            }}
           >
-            <span className="text-bronze">
+            <span style={{ color: "rgba(28,26,23,0.6)", flexShrink: 0 }}>
               <Ic />
             </span>
-            <span className="leading-tight">
-              <span className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-charcoal">
+            <span>
+              <span
+                style={{
+                  display: "block",
+                  fontSize: "12px",
+                  fontWeight: 700,
+                  letterSpacing: "0.04em",
+                  textTransform: "uppercase",
+                  color: "#1c1a17",
+                  lineHeight: 1.3,
+                }}
+              >
                 {title}
               </span>
-              <span className="block text-[11px] uppercase tracking-[0.12em] text-charcoal/60">
+              <span
+                style={{
+                  display: "block",
+                  fontSize: "12px",
+                  color: "rgba(28,26,23,0.5)",
+                  lineHeight: 1.4,
+                  marginTop: "1px",
+                }}
+              >
                 {sub}
               </span>
             </span>
-          </li>
+          </div>
         ))}
-      </ul>
+      </div>
     </div>
   );
 }

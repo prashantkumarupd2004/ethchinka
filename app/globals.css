@@ -76,6 +76,82 @@ body::before {
   }
 }
 
+/* ── premium nav hover effects ── */
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 1.5px;
+  background: #b5894f;
+  transition: width 0.25s ease;
+}
+.nav-link:hover::after {
+  width: 100%;
+}
+.nav-link:hover {
+  color: #b5894f !important;
+}
+.nav-icon-btn:hover {
+  background: #f8f5f0 !important;
+  color: #b5894f !important;
+}
+.mega-link:hover {
+  color: #b5894f !important;
+}
+
+/* ── hero button hovers ── */
+.hero-btn-primary:hover {
+  background: #b5894f !important;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px -8px rgba(181,137,79,0.35);
+}
+.hero-btn-secondary:hover {
+  background: #1c1a17 !important;
+  color: #fff !important;
+  border-color: #1c1a17 !important;
+}
+.hero-arrow-btn:hover {
+  background: #1c1a17 !important;
+  color: #fff !important;
+  box-shadow: 0 12px 30px -8px rgba(28,26,23,0.25) !important;
+}
+
+/* floating product card animation */
+@keyframes floatCard {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+/* ── Pinterest card hover effects ── */
+.pin-card:hover .pin-overlay {
+  opacity: 1 !important;
+}
+.pin-card:hover .pin-content {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+}
+.pin-card:hover .pin-actions-top {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+}
+.pin-card:hover .pin-title-static {
+  opacity: 0 !important;
+}
+
+/* ── Trending section hover effects ── */
+.trending-wishlist-btn:hover {
+  transform: scale(1.1) !important;
+  color: #b5894f !important;
+}
+.trending-bag-btn:hover {
+  background: #b5894f !important;
+  color: #fff !important;
+  border-color: #b5894f !important;
+  transform: scale(1.08);
+}
+
 /* perspective helpers */
 .perspective {
   perspective: 1200px;
@@ -217,10 +293,54 @@ body::before {
   animation: reveal-img 1.4s cubic-bezier(0.65, 0, 0.35, 1) both;
 }
 
+/* ── hero slider text animations ── */
+@keyframes heroTextEnter {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroTextExit {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+}
+
+.hero-text-enter {
+  animation: heroTextEnter 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+.hero-text-exit {
+  animation: heroTextExit 0.4s cubic-bezier(0.4, 0, 1, 1) forwards !important;
+}
+
+/* slow zoom on active hero slide image */
+@keyframes heroZoom {
+  from { transform: scale(1); }
+  to { transform: scale(1.06); }
+}
+
+.hero-zoom {
+  animation: heroZoom 8s ease-out forwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-kenburns,
   .hero-fade,
-  .animate-reveal-img {
+  .animate-reveal-img,
+  .hero-text-enter,
+  .hero-text-exit,
+  .hero-zoom {
     animation: none !important;
     opacity: 1 !important;
   }
